@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Plataforma UX/UI HCI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de navegación principal (30% Azul Marino) -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CE</span>
+        <div>
+          <h1>Conecta Empleo</h1>
+          <p class="brand-sub">Desarrollo profesional accesible y centrado en ti</p>
+        </div>
+      </div>
+
+      <!-- Navegación entre las 3 interfaces de segmentos -->
+      <nav class="segment-nav" aria-label="Navegación por segmento de usuario">
+        <button class="nav-btn active" data-target="seg1" aria-current="page">
+          1. Estudiantes y Egresados
+        </button>
+        <button class="nav-btn" data-target="seg2">
+          2. Profesionales
+        </button>
+        <button class="nav-btn" data-target="seg3">
+          3. Reconversión Laboral
+        </button>
+      </nav>
+
+      <!-- Barra de accesibilidad inclusiva global -->
+      <div class="a11y-bar" aria-label="Controles de accesibilidad">
+        <button id="btnFontDec" class="a11y-btn" title="Reducir texto">A-</button>
+        <button id="btnFontInc" class="a11y-btn" title="Aumentar texto">A+</button>
+        <button id="btnContrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- ========================================================= -->
+    <!-- PANTALLA 1: ESTUDIANTES UNIVERSITARIOS Y RECIÉN EGRESADOS -->
+    <!-- ========================================================= -->
+    <section id="seg1" class="screen active" aria-labelledby="title-seg1">
+      <div class="screen-header">
+        <div>
+          <span class="badge-segment">Segmento 1 · Enfoque Móvil y Primer Empleo</span>
+          <h2 id="title-seg1">Impulsa tu primera oportunidad laboral</h2>
+          <p class="subtitle">Verifica requisitos antes de postular, entiende términos técnicos y recibe alertas de cierre.</p>
+        </div>
+        <div class="alert-pill" role="status">
+          🔔 <strong>Agenda:</strong> <span id="savedCount">1</span> convocatoria por vencer pronto
+        </div>
+      </div>
+
+      <!-- Clasificación múltiple (Filtros rápidos) -->
+      <div class="filter-bar" role="group" aria-label="Filtros rápidos de convocatorias">
+        <button class="chip active" data-filter="all">Todas</button>
+        <button class="chip" data-filter="practicas">Sin experiencia / Prácticas</button>
+        <button class="chip" data-filter="remoto">Modalidad Remota</button>
+        <button class="chip" data-filter="pronto">Cierra en ≤ 3 días</button>
+      </div>
+
+      <div class="grid-two-mobile">
+        <!-- Columna de ofertas con semáforo de elegibilidad y glosario -->
+        <div class="col">
+          <article class="card offer-card" data-tags="practicas remoto pronto">
+            <div class="card-top">
+              <span class="status-ok">✓ Cumples 3/3 requisitos obligatorios</span>
+              <span class="deadline-tag">⏳ Cierra en 2 días</span>
+            </div>
+            <h3>Practicante de Diseño UX/UI Junior</h3>
+            <p class="meta">TechNova Perú · Remoto · S/ 1,400 · Tiempo parcial</p>
+            <p class="desc">
+              Apoyo en prototipos con
+              <button class="glossary-term" data-def="Figma es una herramienta gratuita en navegador usada para diseñar pantallas y prototipos interactivos.">Figma (?)</button>
+              y pruebas con usuarios usando metodología
+              <button class="glossary-term" data-def="Scrum es una forma de trabajo en equipo por ciclos cortos (sprints) para entregar avances cada 1 o 2 semanas.">Scrum (?)</button>.
+            </p>
+            <div class="card-actions">
+              <button class="btn-secondary btn-save" data-id="of1">📌 Guardar en agenda</button>
+              <button class="btn-accent btn-apply-s1" data-eligible="true">Postular ahora</button>
+            </div>
+          </article>
+
+          <article class="card offer-card" data-tags="practicas">
+            <div class="card-top">
+              <span class="status-warn">⚠ Te falta 1 requisito obligatorio (Prevención de error)</span>
+              <span class="deadline-tag">⏳ Cierra en 8 días</span>
+            </div>
+            <h3>Analista de Datos Trainee</h3>
+            <p class="meta">FinanData · Híbrido Lima · S/ 2,200</p>
+            <p class="desc">
+              Requiere nivel intermedio en
+              <button class="glossary-term" data-def="SQL es el lenguaje estándar para consultar y organizar información dentro de bases de datos.">SQL (?)</button>
+              y manejo de reportes básicos.
+            </p>
+            <div class="card-actions">
+              <button class="btn-secondary btn-save" data-id="of2">📌 Guardar en agenda</button>
+              <button class="btn-outline btn-apply-s1" data-eligible="false">Ver requisito faltante</button>
+            </div>
+          </article>
+
+          <!-- Caja de glosario contextual -->
+          <div id="glossaryBox" class="info-box hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Columna de Agenda + Coach de Carrera IA -->
+        <aside class="col">
+          <div class="card ai-panel">
+            <div class="ai-header">
+              <span class="ai-badge">🤖 IA Explicable · Simulación interactiva</span>
+              <label class="switch-label">
+                <input type="checkbox" id="toggleAiS1" checked />
+                <span>Activar Coach IA</span>
+              </label>
+            </div>
+            <h3>Coach de Carrera: Tu ruta de competencias</h3>
+            <div id="aiS1Content">
+              <p class="small">Meta actual: <strong id="metaActual">UX/UI y Producto Digital</strong></p>
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Nivel de preparación</span><strong>70%</strong></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+              </div>
+              <ul class="gap-list">
+                <li>
+                  <span><strong>Brecha detectada:</strong> SQL básico (para ampliar a roles Trainee)</span>
+                  <button class="btn-link btn-dismiss">Descartar</button>
+                </li>
+                <li>
+                  <span><strong>Curso sugerido:</strong> Fundamentos de Figma accesible (Gratuito · 4h)</span>
+                  <button class="btn-link btn-why" data-why="Se recomienda porque 4 de tus últimas búsquedas piden prototipado en Figma y aún no figura certificado en tu perfil.">¿Por qué veo esto?</button>
+                </li>
+              </ul>
+              <div id="aiWhyBox" class="info-box hidden"></div>
+              <div class="ai-controls">
+                <label for="selectMeta" class="small"><strong>Control del usuario — Cambiar meta:</strong></label>
+                <select id="selectMeta" class="input">
+                  <option value="UX/UI y Producto Digital">UX/UI y Producto Digital</option>
+                  <option value="Desarrollo Web Frontend">Desarrollo Web Frontend</option>
+                  <option value="Análisis de Datos">Análisis de Datos</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📅 Mis alertas de fecha límite</h3>
+            <ul id="agendaList" class="agenda-list">
+              <li><span>Beca Certificación UX</span><strong class="deadline-tag">Vence mañana</strong></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA                 -->
+    <!-- ========================================================= -->
+    <section id="seg2" class="screen" aria-labelledby="title-seg2">
+      <div class="screen-header">
+        <div>
+          <span class="badge-segment">Segmento 2 · Comparación, Trazabilidad y Privacidad</span>
+          <h2 id="title-seg2">Compara oportunidades y controla tus procesos</h2>
+          <p class="subtitle">Postula en 1 clic sin repetir datos, audita tus criterios de IA y protege tus documentos.</p>
+        </div>
+        <div class="privacy-status" id="privacyBadge">
+          🔒 Privacidad activa: CV visible solo al postular
+        </div>
+      </div>
+
+      <div class="grid-desktop">
+        <!-- Panel izquierdo: Control de IA Explicable + Privacidad Granular -->
+        <aside class="col">
+          <div class="card ai-panel">
+            <span class="ai-badge">🤖 IA Explicable (XAI) · Pesos editables</span>
+            <h3>Criterios de Matching IA</h3>
+            <p class="small">Ajusta la importancia de cada factor; el % de compatibilidad se recalcula en tiempo real.</p>
+
+            <div class="slider-group">
+              <label for="wSalary">Remuneración: <strong id="valSalary">40%</strong></label>
+              <input type="range" id="wSalary" min="0" max="100" value="40" />
+            </div>
+            <div class="slider-group">
+              <label for="wRemote">Modalidad flexible: <strong id="valRemote">35%</strong></label>
+              <input type="range" id="wRemote" min="0" max="100" value="35" />
+            </div>
+            <div class="slider-group">
+              <label for="wGrowth">Crecimiento profesional: <strong id="valGrowth">25%</strong></label>
+              <input type="range" id="wGrowth" min="0" max="100" value="25" />
+            </div>
+            <button id="btnResetWeights" class="btn-outline full-w">Restablecer criterios</button>
+          </div>
+
+          <div class="card">
+            <h3>🛡️ Centro de privacidad granular</h3>
+            <p class="small">Define quién puede acceder a tu información y documentos:</p>
+            <label class="check-row">
+              <input type="checkbox" id="privCv" checked />
+              <span>Mostrar CV solo a empresas a las que postulo</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="privDocs" checked />
+              <span>Ocultar títulos y antecedentes hasta etapa de entrevista</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="privAi" checked />
+              <span>Permitir que la IA use mis preferencias (sin datos personales)</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Columna derecha: Comparador multiparamétrico + Tracker -->
+        <div class="col">
+          <div class="card">
+            <h3>⚖️ Comparador multiparamétrico de ofertas</h3>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Senior Product Designer<br><span class="meta">Banco Digital Andino</span></th>
+                    <th>Líder UX Research<br><span class="meta">SaludTech Latam</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Compatibilidad IA</strong></td>
+                    <td><span class="match-score" id="scoreA">88%</span></td>
+                    <td><span class="match-score" id="scoreB">84%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Remuneración</strong></td>
+                    <td>S/ 9,500 + bono anual</td>
+                    <td>S/ 8,200 + plan acciones</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Modalidad y ubicación</strong></td>
+                    <td>Híbrido (San Isidro, 2 días)</td>
+                    <td>100% Remoto</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Beneficios</strong></td>
+                    <td>EPS 100%, horario verano</td>
+                    <td>EPS 80%, bono capacitación</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crecimiento</strong></td>
+                    <td>Línea a Design Manager</td>
+                    <td>Liderazgo regional directo</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Acción (Perfil precargado)</strong></td>
+                    <td>
+                      <button class="btn-accent btn-oneclick" data-job="Senior Product Designer - Banco Digital Andino">
+                        Postular en 1 clic
+                      </button>
+                    </td>
+                    <td>
+                      <button class="btn-accent btn-oneclick" data-job="Líder UX Research - SaludTech Latam">
+                        Postular en 1 clic
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="applyFeedback" class="feedback-ok hidden" role="alert"></div>
+          </div>
+
+          <!-- Visibilidad del estado del sistema: Tracker de postulaciones -->
+          <div class="card">
+            <h3>📍 Trazabilidad de tus postulaciones en tiempo real</h3>
+            <p class="small">Última actualización verificada: <strong>Senior UX Lead — RetailCorp (#CE-8412)</strong></p>
+            <ol class="stepper" aria-label="Estado de postulación">
+              <li class="step done"><span>1</span> CV Recibido<small>02 Dic · 10:14</small></li>
+              <li class="step done"><span>2</span> Filtro Técnico<small>05 Dic · Aprobado</small></li>
+              <li class="step current"><span>3</span> Entrevista Final<small>En evaluación</small></li>
+              <li class="step"><span>4</span> Decisión<small>Est. 12 Dic</small></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 3: RECONVERSIÓN LABORAL / DISEÑO INCLUSIVO       -->
+    <!-- ========================================================= -->
+    <section id="seg3" class="screen" aria-labelledby="title-seg3">
+      <div class="screen-header">
+        <div>
+          <span class="badge-segment">Segmento 3 · Reconversión y Accesibilidad Universal</span>
+          <h2 id="title-seg3">Descubre nuevos sectores con lo que ya sabes hacer</h2>
+          <p class="subtitle">Sin tecnicismos. Cuéntanos tu experiencia por voz o texto y tú confirmas cada paso.</p>
+        </div>
+        <button id="btnManualMode" class="btn-secondary">Cambiar a búsqueda manual sin IA</button>
+      </div>
+
+      <!-- Indicador paso a paso -->
+      <div class="steps-banner" role="status">
+        <strong>Paso 1:</strong> Cuéntanos qué haces → <strong>Paso 2:</strong> Confirma tus habilidades → <strong>Paso 3:</strong> Explora nuevos rubros
+      </div>
+
+      <div class="grid-two-inclusive">
+        <!-- Interfaz emergente multimodal (Voz + Texto) -->
+        <div class="card ai-panel" id="aiVoicePanel">
+          <span class="ai-badge">🎙️ Interfaz Emergente Multimodal (Voz + Texto)</span>
+          <h3>Paso 1: Cuéntanos tu experiencia con tus propias palabras</h3>
+          <p>Puedes presionar el botón de voz o elegir un ejemplo cotidiano:</p>
+
+          <div class="voice-controls">
+            <button id="btnVoiceSim" class="btn-accent btn-large">
+              🎙️ Hablar por voz (Simular dictado)
+            </button>
+            <span id="voiceStatus" class="small" aria-live="polite">Listo para escucharte.</span>
+          </div>
+
+          <label for="expInput" class="block-label"><strong>O escríbelo aquí:</strong></label>
+          <textarea id="expInput" class="input" rows="3" placeholder="Ejemplo: Trabajé 4 años atendiendo clientes en tienda y organizando pedidos..."></textarea>
+
+          <div class="quick-examples">
+            <span class="small">Ejemplos rápidos:</span>
+            <button class="chip example-btn" data-text="Atendí clientes difíciles, resolví reclamos y capacité a personal nuevo.">Atención al cliente</button>
+            <button class="chip example-btn" data-text="Llevé el control de inventario en Excel, presupuestos y coordinación con proveedores.">Control y logística</button>
+          </div>
+
+          <button id="btnAnalyzeSkills" class="btn-primary btn-large full-w">
+            Traducir a habilidades para otros sectores
+          </button>
+        </div>
+
+        <!-- Paso 2: Control explícito de habilidades transferibles -->
+        <div class="card">
+          <h3>Paso 2: Confirma o edita tus habilidades detectadas</h3>
+          <p class="small">Tú tienes el control: haz clic en ✕ para quitar cualquiera que no te represente.</p>
+          <div id="skillsContainer" class="skills-tags" aria-live="polite">
+            <span class="skill-pill">Resolución de problemas <button class="remove-skill" aria-label="Quitar habilidad">✕</button></span>
+            <span class="skill-pill">Comunicación empática <button class="remove-skill" aria-label="Quitar habilidad">✕</button></span>
+            <span class="skill-pill">Gestión de procesos <button class="remove-skill" aria-label="Quitar habilidad">✕</button></span>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>Paso 3: Oportunidades compatibles en nuevos sectores</h3>
+          <div id="reconversionOffers" class="stack">
+            <article class="simple-offer">
+              <h4>Especialista de Éxito del Cliente (Sector Tecnología)</h4>
+              <p><strong>Por qué encaja contigo:</strong> Aprovecha tu experiencia atendiendo personas y resolviendo problemas. Capacitación pagada incluida.</p>
+              <p class="meta">Remoto · S/ 3,200 · Requisitos claros sin tecnicismos</p>
+              <button class="btn-accent btn-large btn-interest">Me interesa esta opción</button>
+            </article>
+
+            <article class="simple-offer">
+              <h4>Coordinador de Operaciones Digitales (Sector E-commerce)</h4>
+              <p><strong>Por qué encaja contigo:</strong> Usa tu orden con inventarios, tiempos y coordinación de equipos en un rubro en crecimiento.</p>
+              <p class="meta">Híbrido · S/ 3,500 · Acompañamiento inicial</p>
+              <button class="btn-accent btn-large btn-interest">Me interesa esta opción</button>
+            </article>
+          </div>
+          <div id="s3Feedback" class="feedback-ok hidden" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Conecta Empleo · Prototipo UX/UI — Regla 60-30-10 (Blanco Humo / Azul Marino / Verde Esmeralda) · HCI 1ASI0784</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
